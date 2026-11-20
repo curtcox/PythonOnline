@@ -1,7 +1,7 @@
 const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');const {chromium,webkit,firefox}=require('playwright');
 const fixture=require('./server.cjs').createServer({mockPublish:true});
 (async()=>{const base=await fixture.start();const browser=await ({chromium,webkit,firefox}[process.env.BROWSER||'chromium']).launch();try{
- const page=await browser.newPage();await page.goto(base+'?run=0');await page.waitForFunction(()=>Boolean(PythonOnline.ai));
+ const page=await browser.newPage();await page.goto(base+'?run=0');await page.waitForFunction(()=>Boolean(globalThis.PythonOnline?.ai));
  const suite=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../ai-suite.json'),'utf8'));
  await page.exposeFunction('caseProgress',id=>console.log('References passed:',id));
  const result=await page.evaluate(async suite=>{const {parseSuite,validateReferences}=await import('./vendor/fragment-kit-v0.5.0/src/ai/index.js');for(const c of suite.cases){await validateReferences(parseSuite({...suite,cases:[c]},PythonOnline.ai.type),PythonOnline.ai.type);await window.caseProgress(c.id);}return suite.cases.length;},suite);assert.equal(result,25);console.log('25 sandbox-backed reference pairs passed');

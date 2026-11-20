@@ -33,8 +33,8 @@ const timeout = 120000;
     // Going offline in the middle of an earlier preload cancels its in-flight
     // network requests in WebKit. Exercise an installed, settled app first;
     // the offline reload below still has to initialize a completely new worker.
-    await page.waitForFunction(() => PythonOnline.client.active.ready &&
-      (!PythonOnline.client.spare || PythonOnline.client.spare.ready), null, { timeout });
+    await page.waitForFunction(() => globalThis.PythonOnline?.client?.active?.ready &&
+      (!globalThis.PythonOnline?.client?.spare || globalThis.PythonOnline?.client?.spare?.ready === true), null, { timeout });
   }
   async function finished() { await page.waitForFunction(()=>['done','error','idle'].includes(document.body.dataset.state),null,{timeout}); }
   async function run(source,stdin='') {
