@@ -119,6 +119,28 @@ test('nanochat pretrains, fine-tunes assistant tokens, and learns edited input i
   }
 });
 
+test('pybot downloads verified HashBin chunks, caches modules, and traces multi-turn chat in Pyodide', { skip: !process.env.TEST_PACKAGES }, async () => {
+  const sample = require('../src/examples.js').catalog.find(sample => sample.id === 'pybot');
+  assert.equal(sample.autorun, false);
+  let result = await run(sample.src, sample.stdin);
+  assert.equal(result.ok, true, result.error);
+  assert.match(result.text, /Downloading: 1\/9[\s\S]*9\/9 \(8\.28 MiB verified\)/);
+  assert.match(result.text, /Importing 109 modules:[\s\S]*109 ready/);
+  assert.match(result.text, /user: hi, i'm Sam\npybot: Nice to meet you, Sam\./);
+  assert.match(result.text, /user: how long does that take\npybot: Half an hour\./);
+  assert.match(result.text, /user: what's my name\?\npybot: You're Sam\./);
+  assert.match(result.text, /\[memory_store \| candidates \(\d+\):/);
+
+  result = await run(sample.src, 'Why do onions make you cry?\n');
+  assert.equal(result.ok, true, result.error);
+  assert.match(result.text, /PyBot ready \(109 modules cached in worker\)\./);
+  assert.match(result.text, /pybot: .*onion/i);
+
+  result = await run(sample.src, '  \n\n');
+  assert.equal(result.ok, false);
+  assert.match(result.error, /Add one chat message per line in Program input/);
+});
+
 test('filesystem flush completes before done and failed saves do not report success', async () => {
   let release;
   core.home = { save: () => new Promise(resolve => { release = resolve; }) };

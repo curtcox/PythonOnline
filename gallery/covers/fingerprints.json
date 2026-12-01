@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "src/examples.js": "575cd776da2c23887b6428d31f8385586b0497b099b9d3dffc9cbdd381d23663",
+    "src/examples.js": "7aa7d23a60228793d7c04f769314bff2015e5b99e4512c0aae45fee0dadb6177",
     "src/python-core.js": "a573b7c40832e86dff0eccfe2328f25de2abb6bdcc7d36fc47a9c3dcfa3a18b8",
     "src/py/runtime.py": "2804fa11ad5784592531c4253a33c93f1016d5c8c0c732788c3fd173bd7d05bd",
     "src/turtle-player.js": "9027d24a24034b12ac3350ecd113141725abc939a213ed6a755a01825cc9d933",
@@ -28,6 +28,7 @@
     "gallery/previews/makemore.svg": "b15a814384ac9d76459822898e18324419da60cea1279ac9a6ad60f12c54a9aa",
     "gallery/previews/microgpt.svg": "0892ac1d264e502fde2c33b74cde675886fd69a0c9f169efaac2cd46d03af6be",
     "gallery/previews/nanochat.svg": "9eac284bf1899826d7fa59d66b03de0f511a95b57f7af60f10115e77eb6a6339",
+    "gallery/previews/pybot.svg": "126f8886882d7ac3bdc2ef5b472d8e65fcbc30c9dffd64f889cf443d3cd62e33",
     "gallery/previews/minbpe.svg": "67d9805d8fb15f4b772faa68504ec5b7c4ad371f469258fc47ad87a065cf2277",
     "gallery/previews/packages.svg": "c52ba47564a211751e9575a512bbed8ec6f994853e37f29e8eb5df12836938b4",
     "gallery/previews/shiny.svg": "34e5f99082904fe38b8478b087e32637ef6052551894ad3b06503ab31dc4f4b2",
@@ -38,7 +39,7 @@
     "gallery/previews/256t-call.svg": "a5bfbba293ca818ee0f7b458296f459c5868dce95c9da288b4fa709b1d7b3ccb",
     "gallery/previews/256t-apply.svg": "bc173c1ca0534b502f3bf25fef1d9d47b69f014c01217b6b25cb636ba3ce5924"
   },
-  "renderer": "9547ac9291f2b91ea956405094c88b27a57d2ea2c17f01956a881b973e0c053a",
+  "renderer": "b5dbc835235982bc4740c65ba344c1dc61645c10544337fb112eb78f83e7694d",
   "examples": {
     "welcome": {
       "document": "f15ddc447d30f7b6b20d67876d7826dc6d95a51ee0ee7aa9674aa318a1cf4491",
@@ -131,6 +132,10 @@
     "nanochat": {
       "document": "5040a48f37dcce4bc3d2e7a8347663ff0f601b43d90070d95acf0c9844fada32",
       "cover": "241bd694e307380967e61767048bc3faa2975052fccc284c2d681fe8b993c159"
+    },
+    "pybot": {
+      "document": "3555e056823649979571e244bbe784169815010fe2c372c226a0f5b9d3497561",
+      "cover": "89423cc9c2b0049dddfcea74089858ad0aaff15ba8a92fa54f4c2de4d59fc678"
     },
     "minbpe": {
       "document": "0403dbdfb5e6a287d1bbc1a92e4d5d64a46ebb7919459bd7aec02ebcd88762d6",

@@ -192,7 +192,7 @@ async function openURL() {
     else if (parsed.kind==='example'||parsed.kind==='none') {
       const sample = parsed.kind==='example' ? PythonExamples.catalog.find(value => value.id === parsed.id) : PythonExamples.catalog[0];
       if (!sample) throw Error('Sample not found. Open the Sample gallery to choose a program.');
-      const doc = { src: sample.src, python: { stdin: sample.stdin, autorun: true } };
+      const doc = { src: sample.src, python: { stdin: sample.stdin, autorun: sample.autorun !== false } };
       apply(doc); void libraryPanel?.opened(doc,{record:false});
       if(parsed.kind==='example')history.replaceState(null,'',links().href);
     }

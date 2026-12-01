@@ -47,6 +47,8 @@ The [microgpt example](https://gist.github.com/karpathy/8627fe009c40f57531cb1836
 
 The [nanochat example](https://github.com/karpathy/nanochat) demonstrates an end-to-end chat training pipeline: word tokenization, text pretraining, assistant-only supervised fine-tuning, and reply sampling. Edit the `question | answer` pairs in Program input and rerun to train a fresh model and plot both training stages. This educational version uses a small NumPy feed-forward language model in place of nanochat's PyTorch transformer, with no model downloads or API keys. Its displayed losses and replies use the training data, so they demonstrate learning and memorization rather than general chat ability.
 
+The [PyBot example](https://github.com/huggingface/pybot) runs Hugging Face's Apache-2.0 rule-based chatbot (~640,000 lines of plain Python across 528 files, with no model weights or ML). On first run, it dynamically downloads and SHA-512-verifies 9 HashBin (`256t`) archive chunks (8.28 MiB) while streaming download and module-import progress, then chats through the messages in Program input and reports each turn's winning module and arbiter candidates. It opens with Auto-run turned off so initial loading is not cut short by the 5-second Auto-run limit; subsequent runs reuse the loaded modules in the same worker. Requires internet.
+
 The gallery includes Shiny reactive totals and a Gradio Interface pipeline. Both use real, pinned packages and Program input; change the input and rerun. Shiny's table is a static snapshot. Full interactive web interfaces require Shinylive or Gradio Lite because rich output here does not run scripts. These two samples require internet to install their PyPI dependencies.
 
 ```python

@@ -125,11 +125,11 @@ const timeout = 120000;
     await run('import pandas as pd\ndisplay(pd.DataFrame({"value":[1,2]}))'); await page.locator('#output iframe').waitFor();
     checkpoint('Checking gallery');
     await preloadsReady(); await page.goto(base+'/gallery.html'); assert.equal(await page.locator('#gallery article').count(),require('../../src/examples.js').catalog.length); await page.locator('#search').fill('snowflake'); assert.equal(await page.locator('#gallery article').count(),1);
-    for (const id of ['shiny','gradio','microgpt','nanochat']) {
+    for (const id of ['shiny','gradio','microgpt','nanochat','pybot']) {
       await page.locator('#search').fill(id);
       assert.equal(await page.locator('#gallery article').count(),1);
       assert.equal(new URL(await page.locator('#gallery article a').getAttribute('href')).pathname,'/');assert.equal(require('../../src/fragment-config.mjs').urlState.parse(await page.locator('#gallery article a').getAttribute('href')).doc.src,require('../../src/examples.js').catalog.find(x=>x.id===id).src);
-      await page.locator('#search').fill(''); await page.locator('#tag').selectOption(id === 'microgpt' ? 'transformer' : id === 'nanochat' ? 'language-model' : id);
+      await page.locator('#search').fill(''); await page.locator('#tag').selectOption(id === 'microgpt' ? 'transformer' : id === 'nanochat' ? 'language-model' : id === 'pybot' ? 'chatbot' : id);
       assert.equal(await page.locator('#gallery article').count(),1);
       await page.locator('#tag').selectOption('');
     }
@@ -146,12 +146,16 @@ const timeout = 120000;
     assert.equal(await page.locator('body').getAttribute('data-state'),'done');
     assert.match(await page.locator('#output').innerText(),/Pretraining loss:[\s\S]*Assistant loss:[\s\S]*Assistant: python is a programming language\./);
     await page.locator('#output .figure-canvas svg').waitFor();
+    await page.goto(base+'/?example=pybot'); await ready();
+    assert.equal(await page.locator('#autorun').isChecked(),false);
+    assert.equal(await page.locator('body').getAttribute('data-state'),'idle');
+    assert.match(await page.locator('#status').innerText(),/press Run/);
     await page.goto(base+'/?example=256t-function&run=0'); await ready(); await page.evaluate(()=>PythonOnline.run()); await finished();
     assert.match(await page.locator('#output').innerText(),/roman\(2026\) = MMXXVI[\s\S]*Hello, Ada!/);
     {
       // Validate sample execution independently of the auto-run limit on slower CI hosts.
       // The default auto-run and its five-second timeout are exercised above.
-      for (const sample of require('../../src/examples.js').catalog.filter(sample => process.env.FULL_GALLERY || ['shiny','gradio'].includes(sample.id))) {
+      for (const sample of require('../../src/examples.js').catalog.filter(sample => process.env.FULL_GALLERY || ['shiny','gradio','pybot'].includes(sample.id))) {
         checkpoint('Checking gallery sample: '+sample.id);
         await preloadsReady();
         await page.goto(base+'/?example='+sample.id+'&run=0'); await ready();
@@ -163,6 +167,10 @@ const timeout = 120000;
           assert.match(await page.locator('#output iframe').getAttribute('srcdoc'),/<table>[\s\S]*\$36[\s\S]*\$60/);
         }
         if (sample.id === 'gradio') assert.match(await page.locator('#output').innerText(),/Hello, Ada![\s\S]*Hello, Grace!/);
+        if (sample.id === 'pybot') {
+          assert.equal(await page.locator('#autorun').isChecked(),false);
+          assert.match(await page.locator('#output').innerText(),/Nice to meet you, Sam[\s\S]*Half an hour[\s\S]*You're Sam/);
+        }
       }
     }
     checkpoint('Checking HashBin Publish saves, legacy token revocation and stale-load protection');
