@@ -149,7 +149,7 @@ const timeout = 120000;
     await page.goto(base+'/?example=pybot'); await ready();
     assert.equal(await page.locator('#autorun').isChecked(),false);
     assert.equal(await page.locator('body').getAttribute('data-state'),'idle');
-    assert.match(await page.locator('#status').innerText(),/press Run/);
+    assert.equal(await page.evaluate(()=>Boolean(globalThis.PythonOnline.client.busy)),false);
     await page.goto(base+'/?example=256t-function&run=0'); await ready(); await page.evaluate(()=>PythonOnline.run()); await finished();
     assert.match(await page.locator('#output').innerText(),/roman\(2026\) = MMXXVI[\s\S]*Hello, Ada!/);
     {
