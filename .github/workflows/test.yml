@@ -16,7 +16,7 @@ permissions:
   contents: read
 jobs:
   test:
-    uses: curtcox/Tools-for-pages-with-state-in-URL-fragments/.github/workflows/test.yml@v5
+    uses: curtcox/Tools-for-pages-with-state-in-URL-fragments/.github/workflows/test.yml@v6
     with:
       pre-test: python3 -m unittest discover -s tests && TEST_PACKAGES=1 npm test
       kit-path: vendor/fragment-kit-v0.5.0
@@ -24,6 +24,6 @@ jobs:
       server-command: PORT=8000 node tests/browser/server.cjs
       browser-command: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.live_ai_host == 'true' && 'node tests/browser/live-ai-host.mjs' || github.event_name == 'workflow_dispatch' && github.event.inputs.hosted_only == 'true' && 'HOSTED_ONLY=1 node tests/browser/all.cjs' || 'node tests/browser/recovery-hosting.cjs && node tests/browser/ai-gallery-host.cjs && node tests/browser/ai.cjs && FULL_GALLERY=1 npm run test:browser' }}
   kit:
-    uses: curtcox/Tools-for-pages-with-state-in-URL-fragments/.github/workflows/kit-check.yml@v5
+    uses: curtcox/Tools-for-pages-with-state-in-URL-fragments/.github/workflows/kit-check.yml@v6
     with:
       kit-path: vendor/fragment-kit-v0.5.0

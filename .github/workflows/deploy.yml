@@ -15,7 +15,7 @@ jobs:
     uses: ./.github/workflows/test.yml
   deploy:
     needs: test
-    uses: curtcox/Tools-for-pages-with-state-in-URL-fragments/.github/workflows/pages.yml@v5
+    uses: curtcox/Tools-for-pages-with-state-in-URL-fragments/.github/workflows/pages.yml@v6
     with:
       path: '.'
       verify-marker: python-fragment-kit-v0.5.0
