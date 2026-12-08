@@ -114,10 +114,13 @@ const timeout = 120000;
     // A saved draft cannot veto a program URL, and remains available for recovery.
     const previousWork = await page.evaluate(()=>localStorage.getItem('pythononline:work'));
     const cidSource = Buffer.from('print("CID load")'); const inline = Buffer.from([0,0,0,0,0,cidSource.length]).toString('base64url')+cidSource.toString('base64url');
-    await page.goto(base+'/#'+inline); await ready(); await page.waitForFunction(()=>document.getElementById('output').textContent.includes('CID load'));
+    // WebKit cancels a document's in-flight fetches when a navigation starts, before
+    // pagehide can abort them, and logs each as an access-control console error that
+    // Playwright reports as a pageerror. Settle the warm spare's downloads first.
+    await preloadsReady(); await page.goto(base+'/#'+inline); await ready(); await page.waitForFunction(()=>document.getElementById('output').textContent.includes('CID load'));
     assert.equal(new URL(page.url()).hash,'#'+inline);
     assert.equal(await page.evaluate(()=>localStorage.getItem('pythononline:work')),previousWork);
-    await page.reload(); await ready(); await page.waitForFunction(()=>document.getElementById('output').textContent.includes('CID load'));
+    await preloadsReady(); await page.reload(); await ready(); await page.waitForFunction(()=>document.getElementById('output').textContent.includes('CID load'));
     checkpoint('Checking matplotlib and pandas');
     // Rich figure capture, downloads, and DataFrame sandbox.
     await run('import matplotlib.pyplot as plt\nplt.plot([1,2,3])\nplt.show()'); assert.equal(await page.locator('body').getAttribute('data-state'),'done'); await page.locator('#output .figure-canvas svg').waitFor();
