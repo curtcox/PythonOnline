@@ -35,7 +35,7 @@ function served(file, url = null) {
   // Saved programs come from checked-in copies, as 256t.us serves them.
   if (path.basename(file) === 't256.py') data = Buffer.from(data.toString().replace("SERVERS = ['https://256t.us/', 'https://256t.org/']",`SERVERS = ['${base}/__256t__/']`));
   if (path.basename(file) === 'examples.js' && freshLabel) data = Buffer.from(data.toString().replace('"label": "Hello, Python"',`"label": "${freshLabel}"`));
-  if (mockPublish&&file.endsWith('/src/hashbin/store.js')) data=Buffer.from(data.toString().replace('../../vendor/hashbin-sdk-v0.4.0.mjs',base+'/__hashbin_sdk__.js'));
+  if (mockPublish&&file.endsWith('/src/hashbin/store.js')) data=Buffer.from(data.toString().replace(/\.\.\/\.\.\/vendor\/hashbin-sdk-v0\.(?:4|6)\.0\.mjs/,base+'/__hashbin_sdk__.js'));
   return data;
 }
 function testManifest() {
