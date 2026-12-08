@@ -1,6 +1,6 @@
 # Python Online
 
-Static GitHub Pages Python IDE. No build step or backend. Keep the Fragment Kit migration on its branch and PR; use the shared gated deployment workflow. Do not add server-side Python execution or third-party API keys.
+Static GitHub Pages Python IDE. No build step or backend. Commit Fragment Kit pin changes directly on `main`; use the shared gated deployment workflow. Do not add server-side Python execution or third-party API keys.
 
 ## Contracts
 
