@@ -2,7 +2,7 @@
 (function (self) { self.OfflineAssets = {
   "pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/",
   "prefix": "pythononline",
-  "version": "pythononline-ff3b5fe949b6ad62",
+  "version": "pythononline-86a880f4baaf8a7e",
   "assets": [
     "LICENSE-graphvizonline",
     "LICENSE-svg-pan-zoom",
@@ -364,7 +364,7 @@
     "gallery/covers/color-wheel.png": "c20668eca2e51655b7170f6a2a660cd2f4146055d16f8dd14303d27aa88bf95d",
     "gallery/covers/dataclasses.png": "8789705fc3e7c646be48032b5a861c2ea489ac0aa5cde340e5c62bfd973f4e4f",
     "gallery/covers/dataframe.png": "ee9e50bf79d665761d14475d6a65822d75e14f0418a9937394d9f99791fc2d75",
-    "gallery/covers/fingerprints.json": "a177a1b9ce910a0ac745bb7737cabc58e77608e395b00c28db6ea9cfebc89d38",
+    "gallery/covers/fingerprints.json": "9efc5db131c97cd4705efdfec126f13be3922d1f634889931a0decdcf216c08e",
     "gallery/covers/fizzbuzz.png": "2713c2cb4ceb1a110dee49328692f705c92feb32bcd5e98dfcd31b750ca6402b",
     "gallery/covers/generators.png": "9ac8d501ff7c8696aabceb4a6187717d0d25314f4e738b804f48f504e5a07cfc",
     "gallery/covers/gradio.png": "141b20825c84a1e769a681abfec96b6d963daca55cc16160d2be9f47824b844b",
@@ -380,7 +380,7 @@
     "gallery/covers/minbpe.png": "d0da2baddcf70c4856ed9368af0028b95cf05b55a2eedbeedcf8255e76076b62",
     "gallery/covers/nanochat.png": "241bd694e307380967e61767048bc3faa2975052fccc284c2d681fe8b993c159",
     "gallery/covers/packages.png": "a1f7ddbeed8a2b7a807a79886c176d6c6355e610b04ceb9b3ade618504c8ad0e",
-    "gallery/covers/pybot.png": "89423cc9c2b0049dddfcea74089858ad0aaff15ba8a92fa54f4c2de4d59fc678",
+    "gallery/covers/pybot.png": "3935cdb1c7d53ded18dd2e8f52483fcc4561df436389e2cf9ee980c02095d55b",
     "gallery/covers/regex-json.png": "f92597009b206c2c6dafbc0404f0ffa2022ca3d571886419ac59b002d8ac03f3",
     "gallery/covers/rich-display.png": "f8ab72bb9df419b6a4433cd1865dcd58c9b2ce5a2f36f3c2876e9940c5a107c1",
     "gallery/covers/shiny.png": "ca1cd41ab44c76e69101910d26c1a2c454ae1626a4cb1395156ba92fcba90889",
