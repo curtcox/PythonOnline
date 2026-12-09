@@ -39,3 +39,41 @@ Deployment and tests remain separate workflows. Do not claim a deployment succee
 ## Fragment Kit
 
 Shared contracts live in `vendor/fragment-kit-v0.8.1/docs/contracts.md`. Keep runtime bytes immutable and verify the published pin. Use `fragment-kit.config.json` and the production Python document adapter. Keep the legacy writer until all consumers have v1 readers. Python isolation, persistence, document validation and t256 remain app-owned. Keep all existing `pythononline:` keys readable; do not rewrite legacy history. `src/offline-extras.js` owns package policy and read-only page updates, while the kit owns atomic app installation/repair. Gallery packages have a separate `pythononline-packages-v1` cache. Generate shared covers after real SVG previews, regenerate docs after Markdown edits and offline hashes after any shipped changes. Run `npm test`, `npm run check`, `npm run test:contracts` and the real browser suite; CI runs Chromium, Firefox and WebKit plus mobile contracts. Report only actual browser runs.
+
+## Ecosystem principles
+
+This repository is part of the 256t ecosystem and follows
+[PRINCIPLES.md](https://github.com/curtcox/Tools-for-pages-with-state-in-URL-fragments/blob/main/PRINCIPLES.md).
+Where these instructions and the principles disagree, the principles win unless a deviation below
+says otherwise. Do not add an undeclared deviation: if a task needs one, ask the owner, and record
+it here once approved (PRINCIPLES.md §13).
+
+### Deviations
+
+From the first audit against the default branch on 2026-12-09. Each entry is backed by evidence in
+this repository; rules not yet checked are listed separately. Remove an entry when it is fixed.
+
+- **§5.4 (fleet decision pending)** Opening a link runs the document's code in the sandbox unless the
+  link has `run=0`. This follows Fragment Kit's `run` default (`run: params.get('run') !== '0'` in
+  `core/url-state.js`), which conflicts with §5.4 as written. Plan: the owner decides once for the
+  whole fleet, either to make incoming links wait for an explicit Run or to amend §5.4 to allow
+  sandboxed auto-run.
+  `autorun` defaults to true (`src/fragment-config.mjs`). AGENTS.md "Source, stdin, and Auto-run
+  settings must survive sharing" belongs to the same decision.
+- **§5.1, §5.2** `legacyWriter` writes new links with the document in the query (`?compressed=` or
+  `?doc=`) instead of the `#v1.` fragment. Plan: remove `legacyWriter`, since the fleet's 0.8.1
+  readers accept `#v1.` (docs/contracts.md "legacyWriter").
+- **§6.4, §12.1.1** `src/py/t256.py` hard-codes the providers `['https://256t.us/', 'https://256t.org/']`
+  with a silent fallback between them (content is verified), and it is a private CID implementation.
+  The app also keeps its own `vendor/hashbin-cache-v0.4.0.js`. Plan: pass the provider list from
+  config into the worker. Whether the in-engine copy stays private is for the owner to decide, since
+  kit ES modules cannot run inside Pyodide.
+- **§3.2.1** The persistence sandbox origin is hard-coded in the `index.html` CSP, and its client ID
+  is in a meta tag rather than in config. Plan: generate both from config, or document them as fork
+  configuration.
+- **§3.2.1, §12.1.1** `domain-migration.js` hard-codes a fleet-wide origin map (`curtcox.github.io/*`
+  to `*.hashbin.page`), and the same copy is kept in several apps. Plan: build the map from config, or
+  move the module into the kit, or retire it when the migration window ends (owner to decide).
+
+Not yet audited: §5.5 (`t256._fetch` reads without a size limit before hashing), §6.2, §10.1 (CDN
+destinations), §11.
