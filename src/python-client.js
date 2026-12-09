@@ -42,10 +42,10 @@ class PythonClient {
     this.active = this.spare || this.makeWorker(); this.active.spare = false; this.spare = null;
     if (!this.lowMemory && !this.persistent && this.active.ready) this.spare = this.makeWorker(true);
   }
-  run(source, stdin = '', mode = 'manual') {
+  run(source, stdin = '', mode = 'manual', t256 = null) {
     this.clearTimers();
     if (this.busy || this.active.failed) this.replace();
-    this.pending = { id: ++this.revision, source, stdin, mode }; this.busy = true;
+    this.pending = { id: ++this.revision, source, stdin, mode, ...(t256 ? { t256 } : {}) }; this.busy = true;
     this.onMessage({ type: 'queued', id: this.revision, text: this.active.ready ? 'Loading packages…' : 'Loading Python… (~12 MB on first visit)' });
     this.dispatch(); return this.revision;
   }

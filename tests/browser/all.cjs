@@ -153,8 +153,11 @@ const timeout = 120000;
     assert.equal(await page.locator('#autorun').isChecked(),false);
     assert.equal(await page.locator('body').getAttribute('data-state'),'idle');
     assert.equal(await page.evaluate(()=>Boolean(globalThis.PythonOnline.client.busy)),false);
+    // The app's own 256t/ copies keep 256t samples working when no 256t server answers.
+    const no256t=/^https:\/\/256t\.(?:us|org)\//,refused=[];await page.context().route(no256t,route=>{refused.push(route.request().url());return route.abort();});
     await page.goto(base+'/?example=256t-function&run=0'); await ready(); await page.evaluate(()=>PythonOnline.run()); await finished();
     assert.match(await page.locator('#output').innerText(),/roman\(2026\) = MMXXVI[\s\S]*Hello, Ada!/);
+    assert.deepEqual(refused,[]); await page.context().unroute(no256t);
     {
       // Validate sample execution independently of the auto-run limit on slower CI hosts.
       // The default auto-run and its five-second timeout are exercised above.

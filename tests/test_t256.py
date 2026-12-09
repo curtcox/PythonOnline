@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import runpy
 import sys
+import tempfile
 import unittest
 from unittest import mock
 import urllib.error
@@ -48,6 +49,17 @@ class T256Tests(unittest.TestCase):
     def test_fixtures_are_the_saved_programs(self):
         sources = ['examples/256t-save.py', *sorted(str(path.relative_to(root)) for path in (root / 'examples/saved').iterdir())]
         self.assertEqual({t256.cid(saved(root / source)) for source in sources}, {path.name for path in fixtures.iterdir()})
+
+    def test_seeded_copies_need_no_server(self):
+        value, other = 'seeded program text ' * 5, 'other ' * 20
+        with tempfile.TemporaryDirectory() as seeds:
+            with mock.patch.object(t256, 'SEEDS', seeds):
+                Path(seeds, t256.cid(value)).write_text(value)
+                Path(seeds, t256.cid(other)).write_text('not the named text')
+                self.assertEqual(t256.text(t256.cid(value)), value)
+                self.assertEqual(t256.seeded(t256.cid(value)), value.encode())
+                self.assertIsNone(t256.seeded(t256.cid(other)))
+                self.assertEqual(requested, [])
 
     def test_function_only(self):
         out = self.run_sample('256t-function')

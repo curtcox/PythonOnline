@@ -36,10 +36,16 @@ if (process.argv.includes('--check')) {
   const modules = {};
   for (const name of ['runtime', 'turtle', 't256']) modules[name] = await fs.readFile(new URL(`src/py/${name}.py`, root), 'utf8');
   core.install(modules);
-  for (const sample of catalog) {
+  // Samples get the app's self-hosted 256t copies, as the editor sends them (src/t256-seeds.mjs).
+  const hosted = JSON.parse(await fs.readFile(new URL('256t/index.json', root), 'utf8')).cids;
+  const seeds = async source => Object.fromEntries(await Promise.all(hosted.filter(cid => source.includes(cid))
+    .map(async cid => [cid, new Uint8Array(await fs.readFile(new URL('256t/' + cid, root)))])));
+  // Name sample ids to render only those; with none, every sample is rendered.
+  const only = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
+  for (const sample of catalog.filter(sample => !only.length || only.includes(sample.id))) {
     items = [];
-    await prefetch(sample.src);
-    const result = await core.run({ id: sample.id, source: sample.src, stdin: sample.stdin });
+    await prefetch(sample.src.replace(new RegExp(hosted.join('|') || '^$', 'g'), ''));
+    const result = await core.run({ id: sample.id, source: sample.src, stdin: sample.stdin, t256: await seeds(sample.src) });
     if (!result.ok) throw Error(sample.id + ': ' + result.error);
     const visual = items.find(item => ['figure','turtle','svg','png'].includes(item.type));
     let svg;

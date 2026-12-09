@@ -30,6 +30,9 @@ CHUNKS = [
 
 
 async def fetch_chunk(cid):
+    data = t256.seeded(cid)  # Python Online's own verified copy, when it has one
+    if data is not None:
+        return data
     for server in SERVERS:
         try:
             try:

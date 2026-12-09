@@ -18,14 +18,19 @@ Pass a 256t string or a saved link such as https://curtcox.github.io/PythonOnlin
 import ast
 import base64
 import functools
+import itertools
 import hashlib
 import json
+import os
 import re
 
-__all__ = ['SERVERS', 'cid', 'text', 'source', 'function', 'parameters', 'call']
+__all__ = ['SERVERS', 'SEEDS', 'cid', 'seeded', 'text', 'source', 'function', 'parameters', 'call']
 
 # HashBin serves saved content from 256t.us. Any 256t server works, since text is verified.
 SERVERS = ['https://256t.us/', 'https://256t.org/']
+# Python Online writes the app's own copies of the 256t content its samples name here before
+# each run, so they work when no 256t server can be reached. Every read is checked.
+SEEDS = '/opt/_pythononline/t256'
 _CID = re.compile(r'[A-Za-z0-9_-]{8,94}')
 _MAIN = "__name__ == '__main__'"
 
@@ -58,6 +63,17 @@ def _fetch(url):
         return None
 
 
+def seeded(reference):
+    """The bytes a 256t string names if the page supplied a matching copy, else None."""
+    name = _name(reference)
+    try:
+        with open(os.path.join(SEEDS, name), 'rb') as file:
+            data = file.read()
+    except OSError:
+        return None
+    return data if cid(data) == name else None
+
+
 @functools.cache  # The text named by a 256t string never changes.
 def text(reference):
     """The text a 256t string names: decoded inline, or fetched and checked against its hash."""
@@ -66,7 +82,7 @@ def text(reference):
     if int.from_bytes(raw[:6], 'big') <= 64:
         candidates = [raw[6:]]
     else:
-        candidates = (_fetch(server + name) for server in SERVERS)
+        candidates = itertools.chain([seeded(name)], (_fetch(server + name) for server in SERVERS))
     for data in candidates:
         if data is not None and cid(data) == name:
             return data.decode()

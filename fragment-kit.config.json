@@ -54,5 +54,8 @@
         }
       }
     ]
+  },
+  "selfHosted": {
+    "manifestUrl": "256t/index.json"
   }
 }

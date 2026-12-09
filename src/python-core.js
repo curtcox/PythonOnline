@@ -49,7 +49,7 @@ class PythonCore {
     for (const [name, source] of Object.entries(modules)) py.FS.writeFile(`${directory}/${name}.py`, source);
     py.runPython(`import sys, os\nsys.path.insert(0, '${directory}')\nos.environ['MPLBACKEND'] = 'agg'\nimport runtime`);
   }
-  async run({ id, source, stdin = '' }) {
+  async run({ id, source, stdin = '', t256 = null }) {
     const py = this.pyodide;
     const send = item => this.emit({ ...item, id });
     const buffer = new OutputBuffer(send);
@@ -58,6 +58,11 @@ class PythonCore {
     let namespace, error, start;
     try {
       py.globals.set('_online_stdin', stdin);
+      // The editor's copies of 256t content (the app's self-hosted 256t/); t256.seeded rechecks each CID.
+      if (t256 && typeof t256 === 'object') {
+        py.FS.mkdirTree('/opt/_pythononline/t256');
+        for (const [name, bytes] of Object.entries(t256)) if (/^[\w-]{8,94}$/.test(name) && bytes instanceof Uint8Array) py.FS.writeFile(`/opt/_pythononline/t256/${name}`, bytes);
+      }
       namespace = py.runPython("runtime.prepare(_online_stdin, lambda item: __import__('_online_bridge').emit(__import__('json').dumps(item)))");
       send({ type: 'status', text: 'Loading packages…' });
       // Our turtle and display shim must never trigger external package lookup.

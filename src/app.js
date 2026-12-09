@@ -1,9 +1,10 @@
 import { mountPythonAi } from './ai.mjs';
-import { handleAiCallback } from '../vendor/fragment-kit-v0.7.0/src/ai/index.js';
+import { handleAiCallback } from '../vendor/fragment-kit-v0.8.1/src/ai/index.js';
 let aiCallback=false, aiCallbackError;
 try {aiCallback=handleAiCallback();}catch(error){aiCallbackError=error;}
-import {RenderScheduler,HashBinPanel,compactShell,createShell,mountMobileTabs,createShareDialog,createQrDialog,openLibrary,createLibraryPanel} from '../vendor/fragment-kit-v0.7.0/src/index.js';
+import {RenderScheduler,HashBinPanel,compactShell,createShell,mountMobileTabs,createShareDialog,createQrDialog,openLibrary,createLibraryPanel} from '../vendor/fragment-kit-v0.8.1/src/index.js';
 import PythonDrafts from './editor-drafts.mjs';
+import { createT256Seeds } from './t256-seeds.mjs';
 import {config,type,urlState,HashBinDocuments,HashBinStore,LZString,loadExecutionSDK} from './fragment-config.mjs';
 Object.assign(globalThis,{HashBinDocuments,LZString}); // t256 verification and established URL inspection surface.
 /* Editor orchestration. Python and all package execution stay in the worker. */
@@ -96,8 +97,16 @@ function isolateIncomingProgram() {
 }
 $('persistent-home').onchange = () => changeStorage($('persistent-home').checked);
 const scheduler = new RenderScheduler({ detect: () => {}, render: () => run('auto'), renderDelay: 750 });
-function run(mode = 'manual') { navigationError=null; scheduler.cancel(); runSuppressed = false; aiHoldRun=false; persist(); client.run(editor.getValue(), $('stdin').value, mode); }
-$('run').onclick = () => run(); $('stop').onclick = () => { scheduler.cancel(); client.stop(); };
+// Gallery samples that name 256t content get the app's own verified copies (256t/), so they run without HashBin.
+const t256Seeds = createT256Seeds({ config });
+let runToken = 0;
+async function run(mode = 'manual') {
+  navigationError=null; scheduler.cancel(); runSuppressed = false; aiHoldRun=false; persist();
+  const token = ++runToken, source = editor.getValue(), stdin = $('stdin').value;
+  const t256 = await t256Seeds(source).catch(() => null);
+  if (token === runToken) client.run(source, stdin, mode, t256);
+}
+$('run').onclick = () => run(); $('stop').onclick = () => { runToken++; scheduler.cancel(); client.stop(); };
 editor.commands.addCommand({ name: 'run-python', bindKey: { win: 'Ctrl-Enter', mac: 'Command-Enter|Ctrl-Enter' }, exec: () => run() });
 document.addEventListener('keydown', event => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); run(); } });
 document.querySelector('.mobile-tabs').remove();
