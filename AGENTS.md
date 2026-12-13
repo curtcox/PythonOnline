@@ -40,6 +40,35 @@ Deployment and tests remain separate workflows. Do not claim a deployment succee
 
 Shared contracts live in `vendor/fragment-kit-v0.8.1/docs/contracts.md`. Keep runtime bytes immutable and verify the published pin. Use `fragment-kit.config.json` and the production Python document adapter. Keep the legacy writer until all consumers have v1 readers. Python isolation, persistence, document validation and t256 remain app-owned. Keep all existing `pythononline:` keys readable; do not rewrite legacy history. `src/offline-extras.js` owns package policy and read-only page updates, while the kit owns atomic app installation/repair. Gallery packages have a separate `pythononline-packages-v1` cache. Generate shared covers after real SVG previews, regenerate docs after Markdown edits and offline hashes after any shipped changes. Run `npm test`, `npm run check`, `npm run test:contracts` and the real browser suite; CI runs Chromium, Firefox and WebKit plus mobile contracts. Report only actual browser runs.
 
+## Work tracking
+
+Work is tracked in [TASKS.md](TASKS.md), a
+[Tasklines](https://github.com/curtcox/todo/blob/v0.1.0/docs/formats/tasklines.md) list:
+the only record of what is done, in progress and left.
+Plans in `todo/` hold the design; their tasks link to them.
+Run the command line as `npx tasklines` (below as `tl`).
+Use it instead of editing the list by hand when it can make the change: its edits are read back and refused if anything else would change.
+
+1. At the start, `tl next --who claude` lists what you can do (a hook prints it).
+   `tl show REF` explains a task.
+2. Before working on a listed task, claim it: `tl start REF --who claude`. Commit
+   the claim on its own.
+3. Add a note for the next session only when there is something it needs:
+   `tl note REF "…"`, one line.
+4. Finish with evidence, in the commit with the work: `tl done REF --note "…"`.
+   Or give it back with a reason: `tl release REF --who claude --note "…"`. Name
+   the task's `^id` in the commit message.
+5. New work found along the way: `tl add "Title" [fields]`, with `after:` or
+   `needs:` if it waits on something. Don't start it unless asked.
+
+- Never tick a task assigned to someone else, or tagged `#external`; add a note
+  instead. Tasks needing secrets, dashboards, payment or legal decisions are
+  `who:curt`: prepare what can be prepared in code, then say what is left.
+- Never use `--force` to get past a refusal without saying why in a note.
+- Steps within one session stay in the session's own todo list, not here.
+- Never put secrets in the list. Name what is needed: `needs:"npm token"`.
+- CI runs `tl check --strict`, so the list must stay free of warnings.
+
 ## Ecosystem principles
 
 This repository is part of the 256t ecosystem and follows
@@ -55,18 +84,18 @@ this repository; rules not yet checked are listed separately. Remove an entry wh
 
 - **§5.1, §5.2** `legacyWriter` writes new links with the document in the query (`?compressed=` or
   `?doc=`) instead of the `#v1.` fragment. Plan: remove `legacyWriter`, since the fleet's 0.8.1
-  readers accept `#v1.` (docs/contracts.md "legacyWriter").
+  readers accept `#v1.` (docs/contracts.md "legacyWriter"). Task: `^legacy-writer`.
 - **§6.4, §12.1.1** `src/py/t256.py` hard-codes the providers `['https://256t.us/', 'https://256t.org/']`
   with a silent fallback between them (content is verified), and it is a private CID implementation.
   The app also keeps its own `vendor/hashbin-cache-v0.4.0.js`. Plan: pass the provider list from
   config into the worker. Whether the in-engine copy stays private is for the owner to decide, since
-  kit ES modules cannot run inside Pyodide.
+  kit ES modules cannot run inside Pyodide. Tasks: `^t256-providers`, `^t256-private`.
 - **§3.2.1** The persistence sandbox origin is hard-coded in the `index.html` CSP, and its client ID
   is in a meta tag rather than in config. Plan: generate both from config, or document them as fork
-  configuration.
+  configuration. Task: `^origin-config`.
 - **§3.2.1, §12.1.1** `domain-migration.js` hard-codes a fleet-wide origin map (`curtcox.github.io/*`
   to `*.hashbin.page`), and the same copy is kept in several apps. Plan: build the map from config, or
-  move the module into the kit, or retire it when the migration window ends (owner to decide).
+  move the module into the kit, or retire it when the migration window ends (owner to decide). Task: `^domain-migration`.
 
 Not yet audited: §5.5 (`t256._fetch` reads without a size limit before hashing), §6.2, §10.1 (CDN
-destinations), §11.
+destinations), §11. Task: `^audit-rest`.

@@ -351,6 +351,8 @@ uploading `test-results/` on failure. Cache npm and the Pyodide package download
 
 ## Phases
 
+Progress is tracked in [TASKS.md](../TASKS.md).
+
 1. **Skeleton and deploy.** `deploy.yml`, minimal `index.html` that runs a hard-coded program in a
    Pyodide worker and prints the output, `package.json`, README, `LICENSE-graphvizonline`.
    Push and confirm https://curtcox.github.io/PythonOnline/ is live.

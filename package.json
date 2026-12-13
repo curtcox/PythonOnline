@@ -8,7 +8,7 @@
     "test:browser": "node tests/browser/url-state.cjs && node tests/browser/all.cjs",
     "test:urls": "node tests/browser/url-state.cjs",
     "test:hosted:live": "node tests/browser/live-hosted.cjs",
-    "check": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs && tasklines check --strict TASKS.md",
     "gallery": "node scripts/render-gallery.mjs",
     "docs": "node scripts/render-docs.mjs",
     "offline": "node scripts/update-offline.mjs",
@@ -17,8 +17,9 @@
     "test:contracts": "playwright test --config vendor/fragment-kit-v0.8.1/testing/playwright.config.js"
   },
   "devDependencies": {
+    "@playwright/test": "1.64.1",
     "playwright": "1.64.1",
     "pyodide": "314.0.7",
-    "@playwright/test": "1.64.1"
+    "todo": "github:curtcox/todo#v0.1.0"
   }
 }

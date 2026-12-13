@@ -1,0 +1,58 @@
+# Python Online: work
+
+The work list for this repository, in [Tasklines](https://github.com/curtcox/todo/blob/v0.1.0/docs/formats/tasklines.md):
+the only record of what is done and what is left. [todo/master_plan.md](todo/master_plan.md) holds the
+design and the implementation status; [todo/hosted_run_origin.md](todo/hosted_run_origin.md) the
+hosted persistent home and its acceptance. Agents: see "Work tracking" in [AGENTS.md](AGENTS.md).
+
+Published at https://curtcox.github.io/PythonOnline/.
+
+- @curt Owner can:decide,review,release,secrets,ops,legal
+- @claude Coding agent can:js,css,html,python,tests,docs
+- @hashbin HashBin, in ../hashbin.org
+
+## Phases
+
+From the master plan's "Phases". Each was one or a few commits pushed to `main`; the master plan's
+"Implementation status (2026-10-24)" records them.
+
+- [x] Skeleton and deploy ^skeleton done:2026-10-24
+- [x] Editor and engine core: Ace, worker with streaming, stdin, auto-run, time limits, tracebacks, restore ^engine done:2026-10-24
+- [x] Rich output: `display()`, IPython shim, matplotlib, sandboxed HTML, Markdown, package installs ^rich-output done:2026-10-24
+- [x] turtle: recording, replay, animation controls and exports ^turtle done:2026-10-24
+- [x] Sharing, is.gd shortening and QR ^sharing done:2026-10-24
+- [x] HashBin store and panel, with the registered client ID ^hashbin done:2026-10-25
+- [x] Mobile layout ^mobile done:2026-10-24
+- [x] Gallery and docs links ^gallery done:2026-10-24
+- [x] Offline/PWA ^offline done:2026-10-24
+- [x] Tests, CI and docs ^ci done:2026-10-24
+
+## Hosted persistent home
+
+Implemented and deployed on 2026-10-28 (todo/hosted_run_origin.md). What is left is HashBin's.
+
+- [x] Opt-in **Keep files between runs** on `hashbin.app`, with live HTTPS acceptance ^hosted-home done:2026-10-28
+- [ ] Pin Pyodide 314.0.7 core bytes on HashBin from `scripts/remote-hashes.json` ^hosted-pins who:hashbin #external
+  Tracked in hashbin.org as `^B14-pins`. Upload only after retention and price approval.
+- [ ] Submit hashbin.app to the Public Suffix List once it is eligible ^hosted-psl who:hashbin #external
+  Tracked in hashbin.org as `^B14-psl`.
+- [ ] Measure real Safari seven-day retention and Firefox restart and partitioning ^hosted-retention who:hashbin #external
+  Tracked in hashbin.org as `^B14-measure`.
+- [ ] Rotate the `CLOUDFLARE_ANALYTICS_TOKEN` Actions secret before 2027-01-26 ^rotate-analytics-token needs:secrets who:curt #external
+
+## Ecosystem principles
+
+One task per declared deviation's plan (AGENTS.md, "Deviations"). When a task is done, remove
+its deviation from AGENTS.md in the same commit.
+
+- [ ] Remove `legacyWriter`, so new links carry the document in the `#v1.` fragment ^legacy-writer
+  §5.1, §5.2. It writes `?compressed=` or `?doc=` today; the fleet's 0.8.1 readers accept `#v1.` (docs/contracts.md "legacyWriter").
+- [ ] Pass the 256t provider list from config into the worker ^t256-providers
+  §6.4, §12.1.1. `src/py/t256.py` hard-codes `https://256t.us/` and `https://256t.org/` with a silent fallback.
+- [ ] Decide whether the in-engine CID copy stays private, since kit ES modules cannot run inside Pyodide ^t256-private needs:decide who:curt
+  §6.4, §12.1.1. The app also keeps its own `vendor/hashbin-cache-v0.4.0.js`.
+- [ ] Generate the persistence sandbox origin in the CSP and the client ID from config, or document them as fork configuration ^origin-config
+  §3.2.1.
+- [ ] Build `domain-migration.js`'s origin map from config, move it into the kit, or retire it when the migration window ends ^domain-migration needs:decide who:curt
+  §3.2.1, §12.1.1. The same fleet-wide map is copied in several apps.
+- [ ] Audit §5.5 (`t256._fetch` reads without a size limit before hashing), §6.2, §10.1 (CDN destinations) and §11 ^audit-rest

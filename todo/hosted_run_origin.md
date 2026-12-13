@@ -67,6 +67,8 @@ claim files were saved. Stop, timeouts and superseded runs may lose unflushed wr
 
 ## HashBin rollout dependencies
 
+Open items are tracked in [TASKS.md](../TASKS.md) ("Hosted persistent home").
+
 - [x] Configure hashbin.app in both production Workers and the SDK default.
 - [x] Verify active zone, proxied apex and wildcard DNS, Universal SSL, HTTPS and TLS 1.2.
       Public RDAP confirms registration 2026-10-28 and expiry 2027-10-28 with transfer lock.
