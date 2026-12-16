@@ -49,10 +49,12 @@ its deviation from AGENTS.md in the same commit.
   §5.1, §5.2. It writes `?compressed=` or `?doc=` today; the fleet's 0.8.1 readers accept `#v1.` (docs/contracts.md "legacyWriter").
 - [ ] Pass the 256t provider list from config into the worker ^t256-providers
   §6.4, §12.1.1. `src/py/t256.py` hard-codes `https://256t.us/` and `https://256t.org/` with a silent fallback.
-- [ ] Decide whether the in-engine CID copy stays private, since kit ES modules cannot run inside Pyodide ^t256-private needs:decide who:curt
+- [ ] Decide whether the in-engine CID copy stays private, since kit ES modules cannot run inside Pyodide ^t256-private needs:python,tests
   §6.4, §12.1.1. The app also keeps its own `vendor/hashbin-cache-v0.4.0.js`.
+  Owner 2026-12-16 (asked in session): the private copy stays, as an approved deviation. Left: record that in AGENTS.md and test src/py/t256.py against shared 256t vectors
 - [ ] Generate the persistence sandbox origin in the CSP and the client ID from config, or document them as fork configuration ^origin-config
   §3.2.1.
-- [ ] Build `domain-migration.js`'s origin map from config, move it into the kit, or retire it when the migration window ends ^domain-migration needs:decide who:curt
+- [ ] Build `domain-migration.js`'s origin map from config, move it into the kit, or retire it when the migration window ends ^domain-migration needs:js
   §3.2.1, §12.1.1. The same fleet-wide map is copied in several apps.
+  Owner 2026-12-16 (asked in session): retire it now. Show a notice first, since unmoved drafts must then be exported by hand; then delete the module and its deviation. Same in every app with a copy
 - [ ] Audit §5.5 (`t256._fetch` reads without a size limit before hashing), §6.2, §10.1 (CDN destinations) and §11 ^audit-rest
