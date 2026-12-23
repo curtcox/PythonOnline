@@ -225,6 +225,8 @@ let lastNavigation=location.href;const navigate=event=>{if(event.type==='hashcha
 ai=await mountPythonAi({config,type,urlState:{...urlState,commit:(doc,options)=>urlState.commit(doc,{...options,run:false})},sdk,getSnapshot:snapshot,getFingerprint:fingerprint,container:$('more'),status,onApply:value=>{
   scheduler.cancel();if(client.busy)client.stop();isolateIncomingProgram();runSuppressed=true;aiHoldRun=true;apply(value);edited();scheduler.cancel();status('AI change accepted — press Run (Ctrl+Enter).');void libraryPanel?.opened(value,{record:false});
 }});
+// The view tabs do this too, so the button waits in More and the header stays one row in wider fonts.
+shell.drawer.body.querySelector('#fk-chrome-toggle').after($('hide-editor'));
 mountPhoneToolbar({ header: shell.header, toolbar: document.querySelector('.toolbar'), menu: shell.drawer.body, keep: '.fk-tabs, #run, #stop' });
 await openURL();
 // A small public inspection surface is useful for accessibility tools and integration tests.

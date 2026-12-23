@@ -2,7 +2,7 @@
 (function (self) { self.OfflineAssets = {
   "pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/",
   "prefix": "pythononline",
-  "version": "pythononline-ea0a52d7e2e76f87",
+  "version": "pythononline-fc9cd648f7f5370f",
   "assets": [
     "LICENSE-graphvizonline",
     "LICENSE-svg-pan-zoom",
@@ -496,7 +496,7 @@
     "service-worker.js": "67cef419fd59560e3cd64362ef3ca97429eb1e4267c6c962afe86f3e41c12bf5",
     "src/ai.mjs": "196e7c918abd7ab344d54d4a97d752e4f101c2890853533d8f23cd714adcb51f",
     "src/app.css": "14b637951231b9badc91dcee55747d28fe09587ba9c4ad38b27ff0ac3fd2763e",
-    "src/app.js": "e669fce84136422aa67e6e7bc2a2da2e054044a3e7ac6b080f6b05595eebff31",
+    "src/app.js": "1e27eb6fd979e3d28fbde7dd82407c93527f7327867cec0632fe332f7412414a",
     "src/docs.css": "ff5bfa82630fcf392717db29cbaf49a9b2583b79f23415e7cf973b883b9efe95",
     "src/domain-migration.js": "21bbff2aea74358aed3af58bda6b2cb131369615dcaa631abc74913a5fe58559",
     "src/editor-drafts.mjs": "217e8369e064b460d80b86e73e27ceed9636202951cc4955225a6995427cacb5",
