@@ -1,8 +1,8 @@
 import { mountPythonAi } from './ai.mjs';
-import { handleAiCallback } from '../vendor/fragment-kit-v0.12.0/src/ai/index.js';
+import { handleAiCallback } from '../vendor/fragment-kit-v0.12.1/src/ai/index.js';
 let aiCallback=false, aiCallbackError;
 try {aiCallback=handleAiCallback();}catch(error){aiCallbackError=error;}
-import {RenderScheduler,HashBinPanel,compactShell,createShell,mountMobileTabs,createShareDialog,createQrDialog,openLibrary,createLibraryPanel,showFailure,recordStep} from '../vendor/fragment-kit-v0.12.0/src/index.js';
+import {RenderScheduler,HashBinPanel,compactShell,createShell,mountMobileTabs,createShareDialog,createQrDialog,openLibrary,createLibraryPanel,showFailure,recordStep} from '../vendor/fragment-kit-v0.12.1/src/index.js';
 import { mountPhoneToolbar } from './phone-toolbar.js';
 import PythonDrafts from './editor-drafts.mjs';
 import { createT256Seeds } from './t256-seeds.mjs';
