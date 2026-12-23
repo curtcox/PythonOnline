@@ -1,4 +1,4 @@
-import { cidLength, isCID, loadContent, selfHostedSource } from '../vendor/fragment-kit-v0.8.1/src/index.js';
+import { cidLength, isCID, loadContent, selfHostedSource } from '../vendor/fragment-kit-v0.12.0/src/index.js';
 
 const TOKEN = /(?<![A-Za-z0-9_-])[A-Za-z0-9_-]{94}(?![A-Za-z0-9_-])/g;
 

@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {createT256Seeds}=require('../src/t256-seeds.mjs');
 const {config}=require('../src/fragment-config.mjs');
-const {isCID,cidLength}=require('../vendor/fragment-kit-v0.8.1/src/index.js');
+const {isCID,cidLength}=require('../vendor/fragment-kit-v0.12.0/src/index.js');
 const root=path.join(__dirname,'..'),listed=JSON.parse(fs.readFileSync(path.join(root,'256t/index.json'),'utf8')).cids;
 const examples=fs.readFileSync(path.join(root,'src/examples.js'),'utf8');
 

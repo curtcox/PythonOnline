@@ -39,9 +39,9 @@ test('saves go through HashBin Publish with the vendored SDK release and verify 
   store.client.publish = async () => ({cid:fullCID(payload+' ')}); await assert.rejects(store.publish(payload,snapshot),/does not match its CID/);
   // The vendored files are the exact immutable release; hashes from https://hashbin.org/sdk/v0.4.0/integrity.json.
   const sri = file => 'sha384-'+require('node:crypto').createHash('sha384').update(require('node:fs').readFileSync(require('node:path').join(__dirname,'..',file))).digest('base64');
-  assert.equal(sri('vendor/fragment-kit-v0.8.1/vendor/hashbin-sdk-v0.4.0.mjs'),'sha384-zzmaXw5svWRp0YF//G5ytyeqEowixccM/hHVDth46FnGrIlPS7fPki5vbhv+bWCr');
+  assert.equal(sri('vendor/fragment-kit-v0.12.0/vendor/hashbin-sdk-v0.4.0.mjs'),'sha384-zzmaXw5svWRp0YF//G5ytyeqEowixccM/hHVDth46FnGrIlPS7fPki5vbhv+bWCr');
   // Publish uses the kit's default v0.6.0 SDK; hash from https://hashbin.org/sdk/v0.6.0/integrity.json (its hashbin-cache.js is unchanged).
-  assert.equal(sri('vendor/fragment-kit-v0.8.1/vendor/hashbin-sdk-v0.7.0.mjs'),'sha384-K9w0gFkAbvv/pTnPWddDQBOd5GnfO66M7VBaqUXIFrlqbGGOHSKSN3KlMs2WyWC+');
+  assert.equal(sri('vendor/fragment-kit-v0.12.0/vendor/hashbin-sdk-v0.7.0.mjs'),'sha384-K9w0gFkAbvv/pTnPWddDQBOd5GnfO66M7VBaqUXIFrlqbGGOHSKSN3KlMs2WyWC+');
   assert.equal(sri('vendor/hashbin-cache-v0.4.0.js'),'sha384-OjeXeXB30xFV4yU2LmXTYzc0KsymrivM/l3f/rgDQuPsTzGVMnk6vYtck8n60EgP');
 });
 test('redirect saves restore source and input after approval or cancellation', async () => {
@@ -49,7 +49,7 @@ test('redirect saves restore source and input after approval or cancellation', a
   const store = new HashBinStore({clientId:'id',transactionStorage,loadSDK:async()=>({HashBinClient:class { publish(){ return Promise.resolve({redirected:true}); } async handlePublishCallback(){ if (outcome !== 'approve') throw Object.assign(new Error('access_denied'),{clientState:{snapshot}}); return {cid:fullCID(payload),clientState:{snapshot}}; } }})});
   await store.init(); assert.equal(await store.published('#'+cid('print(1)')),null); assert.equal(S.parse('https://example.com/#hashbin_publish=s&cid=x').kind,'publish');
   await store.publish(payload,snapshot); assert.deepEqual(await store.published('#hashbin_publish=s&cid=x'),{cid:fullCID(payload),snapshot});
-  await store.publish(payload,snapshot); outcome = 'cancel'; assert.deepEqual(await store.published('#hashbin_publish=s&error=access_denied'),{error:'The save was cancelled on HashBin.',snapshot}); assert.equal(transactionStorage.data.size,0);
+  await store.publish(payload,snapshot); outcome = 'cancel'; assert.deepEqual(await store.published('#hashbin_publish=s&error=access_denied'),{error:'The save was cancelled on HashBin.',expected:true,snapshot}); assert.equal(transactionStorage.data.size,0);
 });
 test('tokens left by the earlier OAuth flow are revoked server-side before they are cleared', async () => {
   const storage = memory(); let loaded = 0, revoked = 0;

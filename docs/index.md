@@ -13,4 +13,6 @@ Share includes copy, optional shortening and run-on-open. QR code can generate a
 
 The main application and Python runtime install offline. More → Make packages available offline installs verified gallery packages separately. PyPI installs still need internet. More → Repair offline copy repairs the main installation.
 
+[Report a problem](problem-reports.md) from More, or beside an error, signed in or not. Nothing is sent until you have seen it and choose to send it; the program and its input are left out.
+
 The default execution sandbox has an opaque origin. Keep files between runs is an explicit local choice; opening or restoring any document turns it off. Shared documents cannot enable it.
