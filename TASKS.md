@@ -1,6 +1,6 @@
 # Python Online: work
 
-The work list for this repository, in [Tasklines](https://github.com/curtcox/todo/blob/v0.1.0/docs/formats/tasklines.md):
+The work list for this repository, in [Tasklines](https://github.com/curtcox/todo/blob/v0.2.0/docs/formats/tasklines.md):
 the only record of what is done and what is left. [todo/master_plan.md](todo/master_plan.md) holds the
 design and the implementation status; [todo/hosted_run_origin.md](todo/hosted_run_origin.md) the
 hosted persistent home and its acceptance. Agents: see "Work tracking" in [AGENTS.md](AGENTS.md).
