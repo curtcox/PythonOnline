@@ -39,7 +39,8 @@ Implemented and deployed on 2026-10-28 (todo/hosted_run_origin.md). What is left
   Tracked in hashbin.org as `^B14-psl`.
 - [ ] Measure real Safari seven-day retention and Firefox restart and partitioning ^hosted-retention who:hashbin #external
   Tracked in hashbin.org as `^B14-measure`.
-- [ ] Rotate the `CLOUDFLARE_ANALYTICS_TOKEN` Actions secret before 2027-01-26 ^rotate-analytics-token needs:secrets who:curt #external
+- [ ] Rotate the `CLOUDFLARE_ANALYTICS_TOKEN` Actions secret before 2027-01-26 ^rotate-analytics-token who:claude due:2027-01-20
+  Owner 2026-12-31 (asked in session): agents may finish this, with the owner signing in or approving each step and making any new token personally. It shares the $25 total agreed for live checks, from credit already there; never add money. Do this one first of the seven approved together.
 
 ## Ecosystem principles
 
