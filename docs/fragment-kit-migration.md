@@ -29,7 +29,7 @@ Ask offers paste handoff or a user-connected provider. Direct keys stay in memor
 reload disconnects them. No key is embedded. Every paid route starts with a zero
 budget until the user sets caps and approves the destination. Unknown deployment
 origins offer paste only. The canonical editor uses the owner-approved AI host at
-`https://ai.hashbin.page/v0.4.0/`; the GitHub recovery copy uses direct mode.
+`https://ai.hashbin.page/python-v0.4.0-2026-12/`; the GitHub recovery copy uses direct mode.
 The host deployment, HTTPS redirect, HSTS, exact Python frame policy and actual
 popup/session-key/forget protocol were verified live in Chromium and WebKit. The
 transport check used a synthetic key and mocked provider response; WebKit is not

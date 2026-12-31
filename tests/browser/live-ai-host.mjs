@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 const root=path.resolve('vendor/fragment-kit-v0.12.1'),hostOrigin='https://ai.hashbin.page',appOrigin='https://python.hashbin.page';
-const hostURL=hostOrigin+'/v0.4.0/host.html',ref='openai:gpt-4.1-mini-2025-04-14',key='synthetic-host-acceptance-key';
+const hostURL=hostOrigin+'/python-v0.4.0-2026-12/host.html',ref='openai:gpt-6-luna',key='synthetic-host-acceptance-key';
 const records=[];
 await fs.mkdir('test-results',{recursive:true});
 const selectedEngine=process.env.BROWSER||'chromium';

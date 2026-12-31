@@ -2,7 +2,7 @@
 (function (self) { self.OfflineAssets = {
   "pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/",
   "prefix": "pythononline",
-  "version": "pythononline-32df36d7f4c1b23b",
+  "version": "pythononline-4a81974bb6b8b57e",
   "assets": [
     "LICENSE-graphvizonline",
     "LICENSE-svg-pan-zoom",
@@ -372,8 +372,8 @@
     "ai-suite.json": "9e65ed64b5069bb78cec60e5027042f12283cb6028f143defcc6fe22f3f351c3",
     "docs/256t-calls.html": "5aadf0ae8a575a2d9c15e4d9b7bde3d839085d05fbdf5fcb868c1f4d4e7d6f86",
     "docs/256t-calls.md": "d98695577f684e6b76f0ab0be4e37ff1ab5ddaecc7854001e94cb42f8a49f6b3",
-    "docs/fragment-kit-migration.html": "e6bf19502231ca78d4062a330e09d938f2149fcdc59b0e7693e39c6433fd8cda",
-    "docs/fragment-kit-migration.md": "0e559d21af30abf6d19c34da635294aceb84e48c0d431a6bdbe7f4eb99025432",
+    "docs/fragment-kit-migration.html": "1a38c65026e4960decbf24b3128a87fcb9783e76874acc8ace35a1e26056238b",
+    "docs/fragment-kit-migration.md": "55d9c542546455db063bd07f624a633301a6df2011f3854c6d66b5d480a84f51",
     "docs/index.html": "96af841fbe299e7218038d4d2196d44bcb19650273f17548a0bb9cbfb05695bd",
     "docs/index.md": "7079c09415f519c03471dde6542fabc436da215d753915cd98e43e290f3a4afe",
     "docs/persistent-files.html": "06c50e2e0bdf770ac4427003555ea799811fc56a6e21e603ba5727ad0a690c61",
@@ -418,7 +418,7 @@
     "examples/waves.py": "fe9625dd1e62f2f18f90589625906831e01d98825ad32707760c66f42ad50914",
     "examples/welcome.py": "d5b6a4a1ba5d20e0a8ab9bb5e81b8c4ead3b687ef843d545d4736f53ecf9108c",
     "examples/word-count.py": "0baa63399fa6cef9669ecc73d1ffeaf4f9ddec6cc0b3e5790ef36eabc14ce05b",
-    "fragment-kit.config.json": "fa3e97b11af310edb9c237f5d546204df3e5384ecc3bc1fbc1acc2597f823c4a",
+    "fragment-kit.config.json": "0ed6d173d4c67f0e967d41a63236426775441f5309b96d785d0578e4ca5bf12c",
     "gallery.html": "5c078554c47de1c39f66f28229bcc3bd2003483926b73b6be6ce2dd3463d0de7",
     "gallery/covers/256t-apply.png": "1917aed8ddf38009f72896582c677a55fbf7bc77d6b13d01771902abf44fced9",
     "gallery/covers/256t-call.png": "8746d0d4c2fd0989b3213be7c2ea64d65d02c17c9a30c77e32541e40745db55d",
