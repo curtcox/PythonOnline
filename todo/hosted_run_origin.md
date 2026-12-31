@@ -76,8 +76,9 @@ Open items are tracked in [TASKS.md](../TASKS.md) ("Hosted persistent home").
 - [x] Deploy main then run Worker; run-origin deployment/verification is in CI.
 - [x] The owner configured account-scoped Account Analytics Read as the
       `CLOUDFLARE_ANALYTICS_TOKEN` Actions secret; deployment installed it. An audited real
-      measurement (39 requests, less than one cent) cleared the run brake. Rotate the
-      token before 2027-01-26. No synthetic evidence or budget override was used.
+      measurement (39 requests, less than one cent) cleared the run brake. Rotated
+      2026-12-31: the new token read 15,920 requests at 23:00 UTC. It expires 2027-12-31; rotate it
+      before then. No synthetic evidence or budget override was used.
 - [x] Enable hosted mode for Python Online using the owner's session. Verify allowed
       embedders and runtime/request caps. Do not enable unrelated apps for the pilot.
 - [ ] Pin Pyodide 314.0.7 core bytes using the existing `scripts/remote-hashes.json`
