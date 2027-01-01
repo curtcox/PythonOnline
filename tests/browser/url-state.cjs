@@ -21,6 +21,9 @@ const engine = process.env.BROWSER || 'chromium';
       [S.build({ url: base, ...incoming, compress: LZ.compressToEncodedURIComponent }).long, incoming],
       [S.build({ url: base, src: 'print("compressed")', compress: LZ.compressToEncodedURIComponent }).long,
         { src: 'print("compressed")', python: { stdin: '', autorun: true } }],
+      // Links made before 2027 carry the document in the query.
+      [base + '/?run=0&doc=' + encodeURIComponent(LZ.compressToEncodedURIComponent(payload)), incoming],
+      [base + '/?run=0&compressed=' + encodeURIComponent(LZ.compressToEncodedURIComponent('print("old link")')), { src: 'print("old link")', python: { stdin: '', autorun: true } }],
       [base + '/?run=0#' + cid('print("inline CID")'), { src: 'print("inline CID")', python: { stdin: '', autorun: true } }],
       [base + '/?run=0#' + remoteCID, incoming],
       [base + '/?example=star&run=0', { src: sample.src, python: { stdin: sample.stdin, autorun: true } }],

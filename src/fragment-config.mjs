@@ -7,11 +7,7 @@ export const type = { type:'python',settingsKeys:[],fileName:'program.json',cont
     return {src:value.src,python:{stdin:value.python?.stdin??'',autorun:value.python?.autorun!==false}};
   },isDefault:doc=>!doc.python.stdin&&doc.python.autorun
 };
-export const legacyWriter=(doc,{url,run,view,compress,documents})=>{
-  url.searchParams.set(type.isDefault(doc)?'compressed':'doc',compress(type.isDefault(doc)?doc.src:documents.serialize(doc)));
-  if(run===false)url.searchParams.set('run','0');if(view)url.searchParams.set('view',view);return url.href;
-};
-export const urlState=kit.createUrlState({config,type,legacyWriter});
+export const urlState=kit.createUrlState({config,type});
 export const HashBinDocuments={...urlState.documents,MAX_BYTES:config.maxBytes,link:urlState.link,
   ...Object.fromEntries(['bytes','encode64','decode64','isCID','cidLength','verify'].map(key=>[key,kit[key]])),cid:value=>kit.cid(value,config.allowedHosts)};
 // Read pre-kit Publish returns only for this public client; write every new transaction under the app prefix.

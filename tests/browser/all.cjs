@@ -199,7 +199,7 @@ const timeout = 120000;
     await save(); await Promise.all([auth.waitForURL('**#hashbin_publish=*'),auth.locator('#hashbin-confirm').click()]);
     await auth.waitForFunction(()=>!!globalThis.PythonOnline && document.getElementById('hashbin-status').textContent==='Saved to HashBin.');
     assert.deepEqual(await auth.evaluate(()=>PythonOnline.snapshot()),before); assert.equal(new URL(auth.url()).hash,'#'+redirectCID); await auth.evaluate(()=>localStorage.removeItem('pythononline:test:publish'));
-    await auth.evaluate(()=>PythonOnline.editor.setValue('print("latest edit")',-1)); await auth.waitForFunction(()=>!location.hash);
+    await auth.evaluate(()=>PythonOnline.editor.setValue('print("latest edit")',-1)); await auth.waitForFunction(()=>location.hash.startsWith('#v1.'));
     const largeCID = Buffer.from([0,0,0,0,0,100]).toString('base64url')+Buffer.alloc(64,1).toString('base64url');
     let resolveRoute; const intercepted = new Promise(resolve=>{resolveRoute=resolve;});
     await auth.route('https://256t.us/**',route=>resolveRoute(route));

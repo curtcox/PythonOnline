@@ -86,9 +86,6 @@ it here once approved (PRINCIPLES.md §13).
 From the first audit against the default branch on 2026-12-09. Each entry is backed by evidence in
 this repository; rules not yet checked are listed separately. Remove an entry when it is fixed.
 
-- **§5.1, §5.2** `legacyWriter` writes new links with the document in the query (`?compressed=` or
-  `?doc=`) instead of the `#v1.` fragment. Plan: remove `legacyWriter`, since the fleet's 0.8.1
-  readers accept `#v1.` (docs/contracts.md "legacyWriter"). Task: `^legacy-writer`.
 - **§6.4, §12.1.1** `src/py/t256.py` hard-codes the providers `['https://256t.us/', 'https://256t.org/']`
   with a silent fallback between them (content is verified), and it is a private CID implementation.
   The app also keeps its own `vendor/hashbin-cache-v0.4.0.js`. Plan: pass the provider list from

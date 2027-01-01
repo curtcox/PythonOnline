@@ -67,3 +67,11 @@ test('shortener accepts only is.gd links and preserves source on provider failur
   let result = await new ShareClient({fetchLink:async()=>({ok:true,json:async()=>({contents:'https://is.gd/abc'})})}).shorten(links); assert.equal(result.shortened,true);
   result = await new ShareClient({fetchLink:async()=>({ok:true,json:async()=>({contents:'Error: URL too long'})})}).shorten(links); assert.equal(result.shortened,false); assert.match(result.error.message,/HashBin/);
 });
+test('new links keep the document out of the query, so no server sees it', async () => {
+  const { urlState, config } = await import('../src/fragment-config.mjs');
+  for (const doc of [{ src: 'print(1)' }, { src: 'print(input())', python: { stdin: 'secret\n', autorun: false } }]) {
+    const link = new URL(urlState.build(doc, { url: config.canonicalOrigin }).href);
+    assert.match(link.hash, /^#v1\./); assert.doesNotMatch(link.search, /doc|compressed/);
+    assert.equal(urlState.parse(link.href).doc.src, doc.src);
+  }
+});

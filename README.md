@@ -78,7 +78,7 @@ Python code has network access, including `pyfetch` and PyPI installs. Auto-run 
 
 ## Shared URLs and HashBin
 
-Supported URLs are `#<encoded source>`, `?compressed=<lz-string>`, `?doc=<compressed JSON>` for source/input/settings, `?example=<id>`, and `#<cid>`. Add `?run=0` to suppress the initial run. QR uses a saved CID link when the editor still matches that save; otherwise it includes the current document.
+New links carry source, input and settings in the `#v1.` fragment, which browsers never send to a server. `#<encoded source>`, `#<cid>` and `?example=<id>` also work, as do older links with the document in `?compressed=` or `?doc=`. Add `?run=0` to suppress the initial run. QR uses a saved CID link when the editor still matches that save; otherwise it includes the current document.
 
 HashBin documents use this envelope; bare `.py` content also loads:
 
