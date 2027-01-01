@@ -8,9 +8,12 @@ test.before(async () => {
   const { loadPyodide } = require('pyodide');
   const py = await loadPyodide({ packageCacheDir: '.pyodide-cache' });
   core = new PythonCore(py, item => items.push(item));
-  core.install(Object.fromEntries(['runtime', 'turtle', 't256'].map(name => [name, fs.readFileSync(`src/py/${name}.py`, 'utf8')])));
+  core.install(Object.fromEntries(['runtime', 'turtle', 't256'].map(name => [name, fs.readFileSync(`src/py/${name}.py`, 'utf8')])), { servers: ['https://one.example/', 'https://two.example/'] });
 });
 async function run(source, stdin = '') { items = []; const result = await core.run({ id: 1, source, stdin }); return { ...result, text: items.filter(i => i.type === 'text').map(i => i.text).join(''), items }; }
+test('t256 reads the servers the app was configured with', async () => {
+  assert.equal((await run('import t256\nprint(t256.SERVERS)')).text, "['https://one.example/', 'https://two.example/']\n");
+});
 test('real CPython prints, echoes input, handles EOF and keeps ordered rich output', async () => {
   let result = await run('name = input("Name: ")\nprint(f"Hi {name}")\ndisplay(HTML("<b>hi</b>"))\nprint("after")', 'Ada\n');
   assert.equal(result.ok, true, result.error); assert.equal(result.text, 'Name: Ada\nHi Ada\nafter\n');

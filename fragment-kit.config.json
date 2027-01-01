@@ -8,6 +8,11 @@
   "docs": "docs/",
   "gallery": "gallery.html",
   "documentType": "python",
+  "hashbinClientId": "app_2eabd9ad-8b90-4635-accd-7583e5241f96",
+  "runDomain": "hashbin.app",
+  "contentFallbacks": [
+    "https://256t.org/"
+  ],
   "sandboxBootstrapHash": "sha256-IMEqdP+AkCKdxhM3X7mQM4pV/chykJXPvdtndD+XeH8=",
   "ai": {
     "deployments": {

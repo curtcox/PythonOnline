@@ -26,8 +26,13 @@ import re
 
 __all__ = ['SERVERS', 'SEEDS', 'cid', 'seeded', 'text', 'source', 'function', 'parameters', 'call']
 
-# HashBin serves saved content from 256t.us. Any 256t server works, since text is verified.
-SERVERS = ['https://256t.us/', 'https://256t.org/']
+# Any 256t server works, since text is verified. Python Online writes the servers from its own
+# configuration to this file, in the order to try them. Elsewhere, set SERVERS yourself.
+_SERVERS_FILE = '/opt/_pythononline/t256-servers.json'
+SERVERS = []
+if os.path.exists(_SERVERS_FILE):
+    with open(_SERVERS_FILE) as file:
+        SERVERS = json.load(file)
 # Python Online writes the app's own copies of the 256t content its samples name here before
 # each run, so they work when no 256t server can be reached. Every read is checked.
 SEEDS = '/opt/_pythononline/t256'

@@ -22,3 +22,13 @@ test('terminating a Python sandbox cancels only its pending runtime downloads', 
   assert.equal(requests[0].credentials, 'omit');
   second.terminate();
 });
+
+test('the sandbox hands the page its configured servers and run domain', async () => {
+  const scope = { module: { exports: {} }, URL, AbortController, PYODIDE_URL: 'https://runtime.example/' }; let options;
+  vm.runInNewContext(fs.readFileSync('src/python-sandbox.js', 'utf8'), scope);
+  scope.module.exports.text = Promise.resolve('BODY');
+  const sdk = { createSandbox(value) { options = value; return { terminate() {} }; } };
+  scope.module.exports.factory(sdk, { base: 'https://editor.example/src/', persistent: true, clientId: 'app_x', runDomain: 'run.example', servers: ['https://one.example/'] })();
+  assert.equal(options.runDomain, 'run.example'); assert.equal(options.origin, 'hosted');
+  assert.match(await options.source, /const T256_SERVERS = \["https:\/\/one\.example\/"\];\nBODY$/);
+});

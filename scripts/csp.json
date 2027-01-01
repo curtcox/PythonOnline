@@ -1,0 +1,28 @@
+{
+  "index.html": {
+    "default-src": "'self'",
+    "script-src": "'self' '{sandboxBootstrapHash}' blob: 'wasm-unsafe-eval'",
+    "style-src": "'self' 'unsafe-inline'",
+    "img-src": "'self' data: blob: https:",
+    "font-src": "'self' data:",
+    "connect-src": "'self' https: blob: data: http://localhost:* http://127.0.0.1:*",
+    "worker-src": "'self' blob:",
+    "frame-src": "'self' {run} {ai}",
+    "object-src": "'none'",
+    "base-uri": "'self'",
+    "form-action": "'none'"
+  },
+  "gallery.html": {
+    "default-src": "'self'",
+    "script-src": "'self' {service} blob: 'wasm-unsafe-eval'",
+    "style-src": "'self' 'unsafe-inline'",
+    "img-src": "'self' data: blob: https:",
+    "font-src": "'self' data:",
+    "connect-src": "'self' https: blob: data: http://localhost:* http://127.0.0.1:*",
+    "worker-src": "'self' blob:",
+    "frame-src": "'self' {ai}",
+    "object-src": "'none'",
+    "base-uri": "'self'",
+    "form-action": "'none'"
+  }
+}

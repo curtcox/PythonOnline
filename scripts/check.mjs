@@ -16,6 +16,7 @@ for (const file of files.filter(name => /\.(?:js|mjs|cjs)$/.test(name))) execFil
 execFileSync(process.execPath, [new URL('scripts/render-gallery.mjs', root).pathname, '--check'], { stdio: 'inherit' });
 execFileSync(process.execPath, [new URL('scripts/render-docs.mjs', root).pathname, '--check'], { stdio: 'inherit' });
 execFileSync(process.execPath, [new URL('scripts/update-offline.mjs', root).pathname, '--check'], { stdio: 'inherit' });
+execFileSync(process.execPath, [new URL('scripts/csp.mjs', root).pathname, '--check'], { stdio: 'inherit' });
 console.log('Syntax, gallery, docs and offline consistency checks passed.');
 
 execFileSync(process.execPath,['vendor/fragment-kit-v0.12.1/tools/check.mjs','--config','fragment-kit.config.json'],{stdio:'inherit'});

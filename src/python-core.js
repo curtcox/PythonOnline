@@ -41,12 +41,13 @@ function harden(scope = globalThis, { persistent = false } = {}) {
 }
 class PythonCore {
   constructor(pyodide, emit, { home = null } = {}) { this.pyodide = pyodide; this.emit = emit; this.home = home; }
-  install(modules) {
+  install(modules, { servers = [] } = {}) {
     // Restored files are untrusted. Keep verified runtime helpers outside the
     // persistent home so they are freshly installed on every worker startup.
     const py = this.pyodide, directory = '/opt/_pythononline';
     py.FS.mkdirTree(directory);
     for (const [name, source] of Object.entries(modules)) py.FS.writeFile(`${directory}/${name}.py`, source);
+    py.FS.writeFile(`${directory}/t256-servers.json`, JSON.stringify(servers));
     py.runPython(`import sys, os\nsys.path.insert(0, '${directory}')\nos.environ['MPLBACKEND'] = 'agg'\nimport runtime`);
   }
   async run({ id, source, stdin = '', t256 = null }) {

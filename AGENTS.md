@@ -5,12 +5,13 @@ Static GitHub Pages Python IDE. No build step or backend. Commit Fragment Kit pi
 ## Contracts
 
 - Pin Pyodide and its npm package to 314.0.7 (CPython 3.14.2). CDN prefix lives in `src/python-core.js` and `scripts/update-offline.mjs`. Load the module runtime `pyodide.mjs` and `pyodide.asm.mjs` through `hashbinSandbox.import()`; the classic SDK bootstrap must not use the unsupported `pyodide.js` classic loader.
+- The security policies in `index.html` and `gallery.html`, and the `hashbin-client-id` tag, are generated: edit `scripts/csp.json` or `fragment-kit.config.json` (`hashbinClientId`, `runDomain`, hosts), then run `node scripts/csp.mjs` before the offline manifest.
 - Python runs only inside `src/python-worker.js`, which `src/python-sandbox.js` starts with the HashBin SDK's `createSandbox()`. Opaque mode (`sandbox="allow-scripts"`, origin `null`) is the default. The explicit local **Keep files between runs** preference opts into the separate origin `https://a2eabd9ad8b904635accd7583e5241f96.hashbin.app`; the SDK validates that origin before booting code. Never execute user code with the editor's origin. Incoming program/share/CID/gallery links and imported documents must start opaque even when a prior local preference was enabled; shared documents never carry or enable persistence. Keep the exact hosted origin in `frame-src` alongside the opaque bootstrap hash, `blob:` and wasm policy. Opaque workers remove storage APIs and inherited getters. Hosted workers intentionally retain their own IndexedDB for IDBFS, while still hiding nested workers/script APIs. Restore `/home/pyodide` before executing, flush before `done`, expose storage errors, disable warm spares, and install trusted helpers outside persistent storage at `/opt/_pythononline`. Stop/timeouts can discard unflushed writes.
 - Text is inert textContent/text nodes. Rich HTML/Markdown uses an iframe with an empty sandbox attribute, no scripts, no same-origin permission, and a restrictive CSP. Arbitrary SVG is an image; only our validated turtle/QR code creates inline SVG.
 - Auto-run debounce is 750 ms; its 5-second execution limit starts after dependencies. Manual execution has no hard limit and always offers Stop. Busy superseded workers must be terminated; ignore stale worker events.
 - Reset `__main__`, argv, cwd, stdin, turtle and figures each run. Clear the Python bridge module cache every run so output never targets a prior run. Keep all Python environment code in real importable `src/py/*.py` files.
 - `input()` consumes and echoes Program input lines. Source, stdin, and Auto-run settings must survive sharing, local restore, and HashBin Publish redirects (approved or cancelled). Saves use the SDK's `publish()`, called synchronously from the click; never reintroduce OAuth tokens in this shared-origin page. Publish uses the kit's default SDK, the immutable v0.7.0 release in `vendor/fragment-kit-v0.12.1/vendor/hashbin-sdk-v0.7.0.mjs`; execution keeps the immutable v0.4.0 sandbox in `vendor/fragment-kit-v0.12.1/vendor/hashbin-sdk-v0.4.0.mjs` (its opaque bootstrap hash is in the CSP); the app keeps `vendor/hashbin-cache-v0.4.0.js` for package integrity (byte-identical to v0.6.0's `hashbin-cache.js`); `tests/sharing.test.js` checks all three against the releases' SRI hashes. Upgrade by vendoring a newer release, never by editing these files. Links never silently replace the stored program. The service worker serves only hash-verified bytes; pinned CDN hashes are in `scripts/remote-hashes.json`. Keep the Content-Security-Policy in `index.html` and `gallery.html` in step with new hosts.
-- HashBin envelope: `format: hashbin-diagram`, `version: 1`, `type: python`, `src`, `python: {stdin, autorun}`. Limit 5 MiB. Registered public client ID is `app_2eabd9ad-8b90-4635-accd-7583e5241f96`, configured in `index.html`; do not invent a replacement. Return URL is exactly `https://python.hashbin.page/`.
+- HashBin envelope: `format: hashbin-diagram`, `version: 1`, `type: python`, `src`, `python: {stdin, autorun}`. Limit 5 MiB. Registered public client ID is `app_2eabd9ad-8b90-4635-accd-7583e5241f96`, set in `fragment-kit.config.json`; do not invent a replacement. Return URL is exactly `https://python.hashbin.page/`.
 - App engine scripts expose globals in browsers and CommonJS exports in Node; shared orchestration uses native ES modules. Avoid a bundler. Retain vendor and lineage licenses.
 - Service worker caches only project scope and pinned runtime/package URLs; prefix caches with `pythononline-`. Installs are atomic and updates preserve editor work.
 - Mobile at <=760 px width or <=500 px height uses Output/Code/Input tabs, More controls, and >=40 px action buttons. Input text is >=16 px on mobile.
@@ -86,14 +87,10 @@ it here once approved (PRINCIPLES.md §13).
 From the first audit against the default branch on 2026-12-09. Each entry is backed by evidence in
 this repository; rules not yet checked are listed separately. Remove an entry when it is fixed.
 
-- **§6.4, §12.1.1** `src/py/t256.py` hard-codes the providers `['https://256t.us/', 'https://256t.org/']`
-  with a silent fallback between them (content is verified), and it is a private CID implementation.
-  The app also keeps its own `vendor/hashbin-cache-v0.4.0.js`. Plan: pass the provider list from
-  config into the worker. Whether the in-engine copy stays private is for the owner to decide, since
-  kit ES modules cannot run inside Pyodide. Tasks: `^t256-providers`, `^t256-private`.
-- **§3.2.1** The persistence sandbox origin is hard-coded in the `index.html` CSP, and its client ID
-  is in a meta tag rather than in config. Plan: generate both from config, or document them as fork
-  configuration. Task: `^origin-config`.
+- **§12.1.1** `src/py/t256.py` is a private CID implementation, since kit ES modules cannot run inside
+  Pyodide. It reads the servers in `fragment-kit.config.json` (`hashbin.contentBase`, then
+  `contentFallbacks`) in that order and checks every read. The app also keeps its own
+  `vendor/hashbin-cache-v0.4.0.js`. Task: `^t256-private`.
 - **§3.2.1, §12.1.1** `domain-migration.js` hard-codes a fleet-wide origin map (`curtcox.github.io/*`
   to `*.hashbin.page`), and the same copy is kept in several apps. Plan: build the map from config, or
   move the module into the kit, or retire it when the migration window ends (owner to decide). Task: `^domain-migration`.

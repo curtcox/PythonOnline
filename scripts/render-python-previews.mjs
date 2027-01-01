@@ -17,13 +17,14 @@ if (process.argv.includes('--check')) {
 } else {
   // Pyodide's open_url needs synchronous XMLHttpRequest, which Node lacks. Prefetch the 256t
   // strings each sample names so it fetches the same text it would in a browser.
+  const { config, contentServers } = await import('../src/fragment-config.mjs'), servers = contentServers(config);
   const prefetched = new Map();
   globalThis.XMLHttpRequest = class {
     open(method, url) { this.url = url; }
     send() { this.response = this.responseText = prefetched.get(this.url) ?? ''; this.status = prefetched.has(this.url) ? 200 : 404; }
   };
   const prefetch = async source => {
-    for (const [, cid] of source.matchAll(/"([A-Za-z0-9_-]{94})"/g)) for (const server of ['https://256t.us/', 'https://256t.org/']) {
+    for (const [, cid] of source.matchAll(/"([A-Za-z0-9_-]{94})"/g)) for (const server of servers) {
       const response = await fetch(server + cid);
       if (response.ok) prefetched.set(server + cid, await response.text());
     }
@@ -35,7 +36,7 @@ if (process.argv.includes('--check')) {
   const core = new PythonCore(py, item => items.push(item));
   const modules = {};
   for (const name of ['runtime', 'turtle', 't256']) modules[name] = await fs.readFile(new URL(`src/py/${name}.py`, root), 'utf8');
-  core.install(modules);
+  core.install(modules, { servers });
   // Samples get the app's self-hosted 256t copies, as the editor sends them (src/t256-seeds.mjs).
   const hosted = JSON.parse(await fs.readFile(new URL('256t/index.json', root), 'utf8')).cids;
   const seeds = async source => Object.fromEntries(await Promise.all(hosted.filter(cid => source.includes(cid))

@@ -6,7 +6,7 @@ import {RenderScheduler,HashBinPanel,compactShell,createShell,mountMobileTabs,cr
 import { mountPhoneToolbar } from './phone-toolbar.js';
 import PythonDrafts from './editor-drafts.mjs';
 import { createT256Seeds } from './t256-seeds.mjs';
-import {config,type,urlState,HashBinDocuments,HashBinStore,LZString,loadExecutionSDK} from './fragment-config.mjs';
+import {config,contentServers,type,urlState,HashBinDocuments,HashBinStore,LZString,loadExecutionSDK} from './fragment-config.mjs';
 Object.assign(globalThis,{HashBinDocuments,LZString}); // t256 verification and established URL inspection surface.
 /* Editor orchestration. Python and all package execution stay in the worker. */
 (async () => {
@@ -64,7 +64,7 @@ if(!hostedAvailable){
 $('persistent-home').checked = homePreference.enabled;
 $('home-status').textContent = !hostedAvailable ? hostedHelp : homePreference.enabled ? 'Saved files will open in an isolated run origin.' : PythonStoragePreference.isProgramLink(location.href) ? 'Linked programs start without saved files. Review the code before enabling storage.' : 'Files are temporary while this is off.';
 function makeClient() { return new PythonClient({ persistent: homePreference.enabled,
-  createWorker: PythonSandbox.factory(sdk, { persistent: homePreference.enabled }), onMessage: workerMessage }); }
+  createWorker: PythonSandbox.factory(sdk, { persistent: homePreference.enabled, runDomain: config.runDomain, servers: contentServers(config) }), onMessage: workerMessage }); }
 function workerMessage(item) {
   if (item.type === 'queued') { clearInterval(clock); output.clear(); clearAnnotation(); status(item.text); state('running'); $('stop').disabled = false; }
   else if (item.type === 'storage') $('home-status').textContent = item.text;

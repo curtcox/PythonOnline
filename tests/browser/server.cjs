@@ -30,10 +30,10 @@ function served(file, url = null) {
   if (path.basename(file) === 'index.html' && url?.searchParams.has('hashbin-test')) data = Buffer.from(data.toString().replace(/name="hashbin-client-id" content="[^"]*"/,'name="hashbin-client-id" content="test-client"'));
   // WebKit does not match 'self' in the sandbox's inherited policy; production mirrors are https:, which it allows.
   if (path.basename(file) === 'index.html') data = Buffer.from(data.toString().replace("connect-src 'self' https:","connect-src 'self' https: "+base));
-  if (path.basename(file) === 'python-sandbox.js') data = Buffer.from(data.toString().replace("runDomain = 'hashbin.app'", `runDomain = 'localhost:${new URL(base).port}'`));
+  if (path.basename(file) === 'fragment-kit.config.json') data = Buffer.from(data.toString().replace('"runDomain": "hashbin.app"', `"runDomain": "localhost:${new URL(base).port}"`).replace(/"contentFallbacks": \[[^\]]*\]/, '"contentFallbacks": []'));
   if (path.basename(file) === 'index.html') data = Buffer.from(data.toString().replace('https://a2eabd9ad8b904635accd7583e5241f96.hashbin.app', `http://a2eabd9ad8b904635accd7583e5241f96.localhost:${new URL(base).port}`));
   // Saved programs come from checked-in copies, as 256t.us serves them.
-  if (path.basename(file) === 't256.py') data = Buffer.from(data.toString().replace("SERVERS = ['https://256t.us/', 'https://256t.org/']",`SERVERS = ['${base}/__256t__/']`));
+  if (path.basename(file) === 'fragment-config.mjs') data = Buffer.from(data.toString().replace('[hashbin.contentBase,', `['${base}/__256t__/',`));
   if (path.basename(file) === 'examples.js' && freshLabel) data = Buffer.from(data.toString().replace('"label": "Hello, Python"',`"label": "${freshLabel}"`));
   if (mockPublish&&file.endsWith('/src/hashbin/store.js')) data=Buffer.from(data.toString().replace(/\.\.\/\.\.\/vendor\/hashbin-sdk-v0\.(?:4|6|7)\.0\.mjs/,base+'/__hashbin_sdk__.js'));
   return data;

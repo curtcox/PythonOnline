@@ -51,13 +51,15 @@ its deviation from AGENTS.md in the same commit.
 - [x] Remove `legacyWriter`, so new links carry the document in the `#v1.` fragment ^legacy-writer done:2026-12-31
   §5.1, §5.2. It writes `?compressed=` or `?doc=` today; the fleet's 0.8.1 readers accept `#v1.` (docs/contracts.md "legacyWriter").
   Done 2026-12-31: new links carry the document in the `#v1.` fragment; `?compressed=`, `?doc=` and plain-fragment links still load, with tests. The AGENTS.md deviation is removed.
-- [ ] Pass the 256t provider list from config into the worker ^t256-providers
+- [x] Pass the 256t provider list from config into the worker ^t256-providers done:2026-12-31
   §6.4, §12.1.1. `src/py/t256.py` hard-codes `https://256t.us/` and `https://256t.org/` with a silent fallback.
+  Done 2026-12-31: src/py/t256.py reads hashbin.contentBase, then contentFallbacks, from fragment-kit.config.json, through the sandbox and worker; no address is built in. Tests: tests/csp.test.js, sandbox.test.js, core.test.js (real engine), browser suite.
 - [ ] Decide whether the in-engine CID copy stays private, since kit ES modules cannot run inside Pyodide ^t256-private needs:python,tests
   §6.4, §12.1.1. The app also keeps its own `vendor/hashbin-cache-v0.4.0.js`.
   Owner 2026-12-16 (asked in session): the private copy stays, as an approved deviation. Left: record that in AGENTS.md and test src/py/t256.py against shared 256t vectors
-- [ ] Generate the persistence sandbox origin in the CSP and the client ID from config, or document them as fork configuration ^origin-config
+- [x] Generate the persistence sandbox origin in the CSP and the client ID from config, or document them as fork configuration ^origin-config done:2026-12-31
   §3.2.1.
+  Done 2026-12-31: hashbinClientId and runDomain are in fragment-kit.config.json; scripts/csp.mjs writes the client ID tag and both security policies, and npm run check refuses a stale page. Policies unchanged byte for byte.
 - [ ] Build `domain-migration.js`'s origin map from config, move it into the kit, or retire it when the migration window ends ^domain-migration needs:js
   §3.2.1, §12.1.1. The same fleet-wide map is copied in several apps.
   Owner 2026-12-16 (asked in session): retire it now. Show a notice first, since unmoved drafts must then be exported by hand; then delete the module and its deviation. Same in every app with a copy

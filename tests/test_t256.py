@@ -13,6 +13,10 @@ root = Path(__file__).parents[1]
 sys.path.insert(0, str(root / 'src/py'))
 import t256
 
+# The servers the app writes for it, from the same configuration.
+config = json.loads((root / 'fragment-kit.config.json').read_text())
+t256.SERVERS = [config.get('hashbin', {}).get('contentBase', 'https://256t.us/'), *config['contentFallbacks']]
+
 fixtures = Path(__file__).parent / 'fixtures/256t'
 requested = []
 

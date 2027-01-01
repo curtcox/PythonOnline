@@ -1,10 +1,10 @@
 {
   "dependencies": {
     "src/examples.js": "d84ab1434e1ff5fce3b530e5c6d3de8338d51e214b4b49691cde7546c94838cd",
-    "src/python-core.js": "077069385fbd0d3e79bff211349be19b1b85746c46243c0368bdb3741df4edc5",
+    "src/python-core.js": "849ede41626bbffa14f71f547bee2f1b82868dbd234375540c10da1bc2fe8650",
     "src/py/runtime.py": "2804fa11ad5784592531c4253a33c93f1016d5c8c0c732788c3fd173bd7d05bd",
     "src/turtle-player.js": "9027d24a24034b12ac3350ecd113141725abc939a213ed6a755a01825cc9d933",
-    "scripts/render-python-previews.mjs": "95c18dc50298ebfb513ac1b365305ac92a649d7619b1599c88b5856fb7bc850d",
+    "scripts/render-python-previews.mjs": "9c29d204d1812f44f2424851e36e1d216765e5974e7ea05294e854fed3043a09",
     "gallery/previews/welcome.svg": "107734cb415994bad52156e9639d498be2948a12418ee8e9119efcc727295870",
     "gallery/previews/input-numbers.svg": "89354f9f721aa9fdb88faf061126d578d756120372e18dfd920c8d90487f42f0",
     "gallery/previews/fizzbuzz.svg": "fc726aa38931e8bec7ac3a175f572ff0a22c0d2e6a375f272f112782b3688791",

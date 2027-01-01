@@ -24,7 +24,7 @@ const ready = (async () => {
     }
   }
   core = new PythonCore(pyodide, send, { home });
-  core.install(Object.fromEntries(modules.map((name, index) => [name, sources[index]])));
+  core.install(Object.fromEntries(modules.map((name, index) => [name, sources[index]])), { servers: typeof T256_SERVERS === 'undefined' ? [] : T256_SERVERS });
   harden(self, { persistent });
   send({ type: 'ready', ms: performance.now() - start });
 })().catch(error => {
